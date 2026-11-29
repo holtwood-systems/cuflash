@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- 2026-11-29 归档 forward WMMA head_dim=128 `64×32` large-tile 审计；RTX 4090
+  配对测量在 1023/1024 non-causal 最高约 9% 收益，但 seq=512 退化 8–10%、
+  seq=1025 causal 退化约 4%，因此审慎不采纳，保留固定 `32×32`。证据见
+  `docs/performance/results/2026-11-29-rtx4090-wmma-hd128-tile-audit/report.md`。
+
 ### Fixed
 
 - 2026-11-29 backward 的 `compute_D` precompute 从一线程一行改为一个 warp
