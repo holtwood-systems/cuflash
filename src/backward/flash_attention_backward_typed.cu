@@ -16,24 +16,37 @@ __global__ void __launch_bounds__(128)
                      float* __restrict__ D, int seq_len) {
     // grid 已展平到 x 维（total = d_blocks * batch_heads），避免
     // grid.y = B*H 在 B*H > 65535 时超出 CUDA 的 gridDim.y 上限。
-    const int d_blocks = (seq_len + BLOCK_SIZE - 1) / BLOCK_SIZE;
-    const int batch_head_idx = blockIdx.x / d_blocks;
-    const int row_idx = (blockIdx.x % d_blocks) * BLOCK_SIZE + threadIdx.x;
+    constexpr int lanes_per_warp = 32;
+    constexpr int rows_per_block = BLOCK_SIZE / lanes_per_warp;
+    const int row_blocks = (seq_len + rows_per_block - 1) / rows_per_block;
+    const int batch_head_idx = blockIdx.x / row_blocks;
+    const int row_block_idx = blockIdx.x % row_blocks;
+    const int warp_idx = threadIdx.x / lanes_per_warp;
+    const int lane = threadIdx.x % lanes_per_warp;
+    const int row_idx = row_block_idx * rows_per_block + warp_idx;
+    const bool valid_row = row_idx < seq_len;
 
-    if (row_idx >= seq_len)
-        return;
-
-    const InputT* dO_row = dO + batch_head_idx * seq_len * HEAD_DIM + row_idx * HEAD_DIM;
-    const InputT* O_row = O + batch_head_idx * seq_len * HEAD_DIM + row_idx * HEAD_DIM;
+    const int safe_row = valid_row ? row_idx : 0;
+    const InputT* dO_row = dO + batch_head_idx * seq_len * HEAD_DIM + safe_row * HEAD_DIM;
+    const InputT* O_row = O + batch_head_idx * seq_len * HEAD_DIM + safe_row * HEAD_DIM;
 
     float sum = 0.0f;
+    if (valid_row) {
 #pragma unroll
-    for (int d = 0; d < HEAD_DIM; d++) {
-        sum += impl::TypeAdapter<InputT>::to_compute(dO_row[d]) *
-               impl::TypeAdapter<InputT>::to_compute(O_row[d]);
+        for (int d = lane; d < HEAD_DIM; d += lanes_per_warp) {
+            sum += impl::TypeAdapter<InputT>::to_compute(dO_row[d]) *
+                   impl::TypeAdapter<InputT>::to_compute(O_row[d]);
+        }
     }
 
-    D[batch_head_idx * seq_len + row_idx] = sum;
+#pragma unroll
+    for (int offset = lanes_per_warp / 2; offset > 0; offset /= 2) {
+        sum += __shfl_down_sync(0xffffffffu, sum, offset);
+    }
+
+    if (valid_row && lane == 0) {
+        D[batch_head_idx * seq_len + row_idx] = sum;
+    }
 }
 
 // Compute dQ for one q-block
@@ -466,7 +479,8 @@ FlashAttentionError launch_flash_attention_backward_typed(
     float* D = d_buffer.ptr;
 
     // Phase 1: compute D = rowsum(dO * O)
-    int d_blocks = (seq_len + 127) / 128;
+    constexpr int rows_per_d_block = 128 / 32;
+    int d_blocks = (seq_len + rows_per_d_block - 1) / rows_per_d_block;
     // grid 展平到 x 维：gridDim.y 上限 65535，而 B*H 可能超过它。
     dim3 d_grid(d_blocks * batch_heads);
 

@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- 2026-11-29 backward 的 `compute_D` precompute 从一线程一行改为一个 warp
+  沿 contiguous `head_dim` 合并读取一行并 shuffle reduce。RTX 4090 隔离
+  microbenchmark 加速 2.34×–3.11×；端到端 backward 因该阶段占比小，未声称
+  总体显著加速。
 - 2026-11-29 `StressTest.RepeatedExecutionNoLeak` 不再用 device-wide
   `cudaMemGetInfo` 判断泄漏；该口径会被并行测试进程污染。测试改为重复调用
   backward，并用进程内 default mempool 的 `cudaMemPoolAttrUsedMemCurrent`
