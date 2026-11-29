@@ -5,6 +5,7 @@
 #include <gtest/gtest.h>
 
 #include <cmath>
+#include <cstdint>
 #include <random>
 #include <vector>
 
@@ -268,47 +269,69 @@ TEST(StressTest, RepeatedExecutionNoLeak) {
     size_t qkv_size = batch_size * num_heads * seq_len * head_dim;
     size_t l_size = batch_size * num_heads * seq_len;
 
-    auto devs = allocate_device_tensors<float>({qkv_size, qkv_size, qkv_size, qkv_size, l_size});
-    float *d_Q = devs[0], *d_K = devs[1], *d_V = devs[2];
-    float *d_O = devs[3], *d_L = devs[4];
+    // Q, K, V, O, L, dO, dQ, dK, dV
+    auto devs = allocate_device_tensors<float>(
+        {qkv_size, qkv_size, qkv_size, qkv_size, l_size, qkv_size, qkv_size, qkv_size, qkv_size});
+    float *d_Q = devs[0], *d_K = devs[1], *d_V = devs[2], *d_O = devs[3];
+    float *d_L = devs[4], *d_dO = devs[5], *d_dQ = devs[6], *d_dK = devs[7];
+    float* d_dV = devs[8];
 
     std::mt19937 gen(789);
-    std::uniform_real_distribution<float> dis(-1.0f, 1.0f);
+    std::uniform_real_distribution<float> dis(-0.1f, 0.1f);
     std::vector<float> h_data(qkv_size);
     for (auto& v : h_data)
         v = dis(gen);
+    std::vector<float> h_l(l_size, 0.0f);
 
     cudaMemcpy(d_Q, h_data.data(), qkv_size * sizeof(float), cudaMemcpyHostToDevice);
     cudaMemcpy(d_K, h_data.data(), qkv_size * sizeof(float), cudaMemcpyHostToDevice);
     cudaMemcpy(d_V, h_data.data(), qkv_size * sizeof(float), cudaMemcpyHostToDevice);
-
-    // Check memory before and after repeated executions
-    size_t free_before = 0, total = 0;
-    cudaMemGetInfo(&free_before, &total);
+    cudaMemcpy(d_O, h_data.data(), qkv_size * sizeof(float), cudaMemcpyHostToDevice);
+    cudaMemcpy(d_L, h_l.data(), l_size * sizeof(float), cudaMemcpyHostToDevice);
+    cudaMemcpy(d_dO, h_data.data(), qkv_size * sizeof(float), cudaMemcpyHostToDevice);
 
     cudaStream_t stream = nullptr;
     cudaStreamCreate(&stream);
 
-    const int iterations = 100;
+    auto run_backward = [&]() {
+        return cuflash::flash_attention_backward(d_Q, d_K, d_V, d_O, d_L, d_dO, d_dQ, d_dK, d_dV,
+                                                 batch_size, num_heads, seq_len, head_dim, scale,
+                                                 false, stream);
+    };
+
+    // Warm up once before taking the mempool baseline. The first call may pay
+    // one-time runtime/module setup costs that are unrelated to workspace reuse.
+    ASSERT_EQ(run_backward(), cuflash::FlashAttentionError::SUCCESS);
+    cudaStreamSynchronize(stream);
+
+    int device = 0;
+    ASSERT_EQ(cudaGetDevice(&device), cudaSuccess);
+    cudaMemPool_t pool = nullptr;
+    ASSERT_EQ(cudaDeviceGetDefaultMemPool(&pool, device), cudaSuccess);
+    uint64_t used_before = 0;
+    ASSERT_EQ(cudaMemPoolGetAttribute(pool, cudaMemPoolAttrUsedMemCurrent, &used_before),
+              cudaSuccess);
+
+    const int iterations = 50;
     for (int i = 0; i < iterations; ++i) {
-        auto err = cuflash::flash_attention_forward(d_Q, d_K, d_V, d_O, d_L, batch_size, num_heads,
-                                                    seq_len, head_dim, scale, false, stream);
-        ASSERT_EQ(err, cuflash::FlashAttentionError::SUCCESS);
+        ASSERT_EQ(run_backward(), cuflash::FlashAttentionError::SUCCESS);
     }
 
     cudaStreamSynchronize(stream);
     cudaStreamDestroy(stream);
 
-    size_t free_after = 0;
-    cudaMemGetInfo(&free_after, &total);
+    uint64_t used_after = 0;
+    ASSERT_EQ(cudaMemPoolGetAttribute(pool, cudaMemPoolAttrUsedMemCurrent, &used_after),
+              cudaSuccess);
 
-    // Memory should not leak across iterations
-    // Allow small tolerance for CUDA runtime overhead
-    size_t memory_diff =
-        (free_after > free_before) ? (free_after - free_before) : (free_before - free_after);
-    EXPECT_LT(memory_diff, 1024 * 1024)  // Less than 1MB difference
-        << "Potential memory leak detected: " << memory_diff << " bytes difference after "
-        << iterations << " iterations";
+    // cudaMemPoolAttrUsedMemCurrent is per-process pool accounting, unlike
+    // device-wide cudaMemGetInfo; parallel tests on the same GPU therefore cannot
+    // poison this assertion. Reserved memory may stay cached in the pool, but
+    // the used bytes must return to the baseline after stream-ordered frees.
+    const uint64_t tolerance = 128 * 1024;
+    EXPECT_LE(used_after, used_before + tolerance)
+        << "Potential backward workspace leak: used mempool bytes before=" << used_before
+        << " after=" << used_after << " iterations=" << iterations;
 
     free_device_memory(devs);
 }

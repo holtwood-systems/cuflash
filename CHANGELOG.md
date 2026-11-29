@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- 2026-11-29 `StressTest.RepeatedExecutionNoLeak` 不再用 device-wide
+  `cudaMemGetInfo` 判断泄漏；该口径会被并行测试进程污染。测试改为重复调用
+  backward，并用进程内 default mempool 的 `cudaMemPoolAttrUsedMemCurrent`
+  验证 stream-ordered workspace 释放，避免并行 ctest 假阳性。
 - 2026-11-08 FlashDecoding 的 partials scratch 不再使用函数级 `static`
   缓冲。旧实现被所有 stream / 设备共享：不同流并发 decode 会互相覆盖
   partials，设备 A 分配的指针可能被设备 B 使用，扩容时 `cudaFree` 还可能
