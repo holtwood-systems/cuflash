@@ -41,7 +41,8 @@ jobs:
         with:
           clang-format-version: '17'
           check-path: '.'
-          exclude-regex: '(^|/)(build|third_party|external|vendor|\.git)(/|$)'
+          # docs/ 只放文档与按原样归档的证据包（含随结果入库的基准脚本），不参与格式校验
+          exclude-regex: '(^|/)(build|third_party|external|vendor|\.git|docs)(/|$)'
           fallback-style: 'Google'
 
   clang-tidy:
