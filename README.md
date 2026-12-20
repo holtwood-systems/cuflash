@@ -43,6 +43,8 @@ docker run --gpus all -it cuflash
 
 ## 使用示例
 
+CMake install/export/package-config 与 package smoke 消费验证是本仓有意的库工程能力展示，面向下游 `find_package(cuflash)` 消费场景。
+
 - C++ 示例：[`examples/basic_usage.cu`](examples/basic_usage.cu)
 - Python ctypes 示例：[`examples/python_binding.py`](examples/python_binding.py)
 - 公共 API：[`include/cuflash/flash_attention.h`](include/cuflash/flash_attention.h)
