@@ -24,8 +24,25 @@ PR，全部针对 `docs/` npm 依赖；PR 尾部明确写着可通过 Security A
    单一分组，让同生态可用安全修复合并为一个分组 PR。
 4. `schedule.interval` 采用 monthly；由于 version updates 已禁用，它
    不是噪音来源，只是 Dependabot 配置必填项与将来重访时的低频率默认值。
-5. 现有单独安全 PR 不手工批量关闭；先让 Dependabot 识别分组配置并
-   supersede/重组，避免在替代 PR 尚未出现时丢掉安全修复入口。
+5. 现有单独安全 PR 先等待 Dependabot 识别分组配置并 supersede/重组，
+   避免在替代修复尚未出现时丢掉安全修复入口；
+6. 配置落地后未出现分组 PR，且 GitHub Dependabot Updates API 只触发
+   version updates——security-only 条目返回 422，不能用来强制安全更新重组。
+   因此对 `/docs` 做一次人工合并安全修复：`npm update` 刷新可在声明范围内
+   移动的 transitive 依赖；直接依赖 vite 提升到 6.4.6，并用 npm `overrides`
+   同时覆盖 VitePress 1.6.4 内部声明为 vite 5 的传递依赖；再用同机制把
+   mathjax 链路中精确固定的 `@xmldom/xmldom` 从 0.9.10 提升到 0.9.12。
+7. 不强迫剩余 css-select/css-what/cheerio 链与 katex/mermaid 链升级。前者
+   的完整修复需要 css-what 8（ESM-only 且要求 Node >=20.19），而当前
+   css-select 4/cheerio-select 1 是 CommonJS 消费方；后者的修复需要
+   katex 0.18 或 mermaid 12/13，超出 mermaid 11 声明范围并与
+   `vitepress-plugin-mermaid@2.0.17` 的 `mermaid: 10 || 11` peer 合同冲突。
+   docs 输入是仓内受信静态内容，不渲染外部用户输入；因此接受剩余
+   moderate/low 风险，等上游出现兼容修复再处理。
+8. Pages workflow 保留 pull_request 触发，但 PR 只安装并构建 docs；
+   `configure-pages`、`.nojekyll`、upload artifact 与 deploy 只在非 PR
+   事件执行，github-pages environment 也只绑定非 PR 事件。PR 不再尝试
+   部署 Pages，避免把部署语义错误表现为依赖更新失败。
 
 ## Alternatives considered
 
@@ -40,6 +57,18 @@ PR，全部针对 `docs/` npm 依赖；PR 尾部明确写着可通过 Security A
   整理安全更新，否决。
 - **手工一次性合并/关闭现有队列，不写配置** — 能清掉当前积压；但下一
   个安全公告仍会恢复逐个开 PR 的模式，问题会复发，否决。
+- **升级到 VitePress 2 alpha** — 可原生吸收新 Vite 线；但 2.x 在本仓决策
+  时点仍是 alpha，把文档发布面绑到预发布框架比 npm override 的局部越界
+  风险更大，否决。
+- **升级 markdown-it-mathjax3 到 5.x** — 可能消除 cheerio/css-what 链；
+  但 5.x 用 `mathxyjax3` 替换了原 MathJax 依赖并引入新的 deasync 依赖，
+  对数学公式密集的文档是更大的行为与供应链变化，否决。
+- **升级 mermaid 到 12/13 或直接改写 mermaid 集成** — 可消除 katex 低危
+  提醒；但当前插件 peer 只支持 mermaid 10/11，绕过 peer 或重写集成都比
+  静态受信文档上的低危收益更大，否决。
+- **从 Pages workflow 删除 pull_request 触发** — 配置更短；但仓内主 CI
+  对 docs-only PR 被 `paths-ignore` 排除，删除后依赖 PR 将完全没有 docs
+  build 验证，否决。
 
 ## Consequences
 
@@ -49,8 +78,11 @@ PR，全部针对 `docs/` npm 依赖；PR 尾部明确写着可通过 Security A
   每个漏洞的独立兼容性；需要依靠 docs build、CI/GPU 层适用测试判定
   整体可合并性。
 - **已知上限**：Dependabot 何时重组既有 PR 由 GitHub 服务端决定，仓内
-  配置不能保证既有 6 个 PR 立即消失；若替代分组 PR 未出现，需要手工
-  逐案处理而不是静默关闭。
+  配置不能保证既有 6 个 PR 立即消失；人工合并修复后，被吸收的 PR 逐个
+  关闭并注明替代 commit，不静默关闭。
+- **残余风险**：css-select/css-what/cheerio 的 moderate 与 katex/mermaid
+  的 low 提醒仍会在 audit/alert 中存在；这是基于受信静态输入与上游兼容
+  性的有意接受，不是遗漏。
 - **重访条件**：分组 PR 因依赖冲突长期红、或安全修复延迟到不可接受时，
   重访是否拆分 production/development 或恢复少量 targeted version
   updates。
@@ -62,3 +94,12 @@ PR，全部针对 `docs/` npm 依赖；PR 尾部明确写着可通过 Security A
 - `npm run verify-notes` 通过。
 - 现有 PR 证据：`gh pr list -R holtwood-systems/cuflash --state open`
   显示 6/6 为 Dependabot PR，路径均为 `/docs`。
+- 人工合并修复验证：`npm ci` 后 `npm run docs:build` 以 VitePress 1.6.4
+  + vite 6.4.6 完成；lockfile 中 esbuild 0.25.12、vue 3.5.48、
+  dompurify 3.5.2、`@xmldom/xmldom` 0.9.12、source-map-js 1.3.0。
+- 修复后 `npm audit` 从 high/critical 非零降为 0 critical / 0 high，
+  剩余 5 moderate / 2 low（css-select/css-what/cheerio 链与 katex/mermaid
+  链），与上面的有意接受一致。
+- `.github/workflows/pages.yml` 与 `.github/workflows/ci.yml` 可被 PyYAML
+  解析；PR 路径仍执行 install/build，部署相关步骤均带
+  `github.event_name != 'pull_request'` guard。
