@@ -41,7 +41,7 @@ jobs:
         with:
           clang-format-version: '17'
           check-path: '.'
-          exclude-regex: '(^|/)(build|third_party|external|vendor|\.git)(/|$)'
+          exclude-regex: '(^|/)(build|third_party|external|vendor|\.git)(/|$)|(^|/)docs/performance/results(/|$)'
           fallback-style: 'Google'
 
   clang-tidy:
