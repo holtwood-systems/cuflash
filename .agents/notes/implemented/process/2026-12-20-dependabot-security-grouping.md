@@ -32,14 +32,18 @@ PR，全部针对 `docs/` npm 依赖；PR 尾部明确写着可通过 Security A
    移动的 transitive 依赖；直接依赖 vite 提升到 6.4.6，并用 npm `overrides`
    同时覆盖 VitePress 1.6.4 内部声明为 vite 5 的传递依赖；再用同机制把
    mathjax 链路中精确固定的 `@xmldom/xmldom` 从 0.9.10 提升到 0.9.12。
-7. 不强迫剩余 css-select/css-what/cheerio 链与 katex/mermaid 链升级。前者
-   的完整修复需要 css-what 8（ESM-only 且要求 Node >=20.19），而当前
-   css-select 4/cheerio-select 1 是 CommonJS 消费方；后者的修复需要
-   katex 0.18 或 mermaid 12/13，超出 mermaid 11 声明范围并与
-   `vitepress-plugin-mermaid@2.0.17` 的 `mermaid: 10 || 11` peer 合同冲突。
-   docs 输入是仓内受信静态内容，不渲染外部用户输入；因此接受剩余
-   moderate/low 风险，等上游出现兼容修复再处理。
-8. Pages workflow 保留 pull_request 触发，但 PR 只安装并构建 docs；
+7. 对 css-select/css-what/cheerio 链使用 `css-what` 8.1.0 override。初版
+   判断“CommonJS 消费方不能加载 ESM-only css-what 8”过于保守；复核
+   css-what 8 release 与导出后发现唯一 breaking change 是 ESM-only，
+   `parse`/`stringify`/`isTraversal`/类型导出保持同名，Node >=20.19 的
+   `require()` 可加载该 ESM 包。CI 已使用 Node 20 最新线，因此把 docs
+   engine 明确收窄到 `>=20.19.0` 并验证整条 `juice`/`cheerio`/`css-select`
+   require 链。docs engine 的 Node 18 兼容是有意放弃的次要代价。
+8. 不强迫 katex/mermaid 链升级。完整修复需要 katex 0.18 或 mermaid 12/13，
+   超出 mermaid 11 声明范围并与 `vitepress-plugin-mermaid@2.0.17` 的
+   `mermaid: 10 || 11` peer 合同冲突。docs 输入是仓内受信静态内容，
+   不渲染外部用户输入；因此接受剩余 low 风险，等上游出现兼容修复再处理。
+9. Pages workflow 保留 pull_request 触发，但 PR 只安装并构建 docs；
    `configure-pages`、`.nojekyll`、upload artifact 与 deploy 只在非 PR
    事件执行，github-pages environment 也只绑定非 PR 事件。PR 不再尝试
    部署 Pages，避免把部署语义错误表现为依赖更新失败。
@@ -80,9 +84,10 @@ PR，全部针对 `docs/` npm 依赖；PR 尾部明确写着可通过 Security A
 - **已知上限**：Dependabot 何时重组既有 PR 由 GitHub 服务端决定，仓内
   配置不能保证既有 6 个 PR 立即消失；人工合并修复后，被吸收的 PR 逐个
   关闭并注明替代 commit，不静默关闭。
-- **残余风险**：css-select/css-what/cheerio 的 moderate 与 katex/mermaid
-  的 low 提醒仍会在 audit/alert 中存在；这是基于受信静态输入与上游兼容
-  性的有意接受，不是遗漏。
+- **代价**：docs 构建的 Node 下限从 >=18 收窄到 >=20.19；这是 css-what 8
+  ESM-only 的直接要求，CI Node 20 最新线已覆盖。
+- **残余风险**：katex/mermaid 的 low 提醒仍会在 audit/alert 中存在；这是
+  基于受信静态输入与上游兼容性的有意接受，不是遗漏。
 - **重访条件**：分组 PR 因依赖冲突长期红、或安全修复延迟到不可接受时，
   重访是否拆分 production/development 或恢复少量 targeted version
   updates。
@@ -97,9 +102,14 @@ PR，全部针对 `docs/` npm 依赖；PR 尾部明确写着可通过 Security A
 - 人工合并修复验证：`npm ci` 后 `npm run docs:build` 以 VitePress 1.6.4
   + vite 6.4.6 完成；lockfile 中 esbuild 0.25.12、vue 3.5.48、
   dompurify 3.5.2、`@xmldom/xmldom` 0.9.12、source-map-js 1.3.0。
-- 修复后 `npm audit` 从 high/critical 非零降为 0 critical / 0 high，
-  剩余 5 moderate / 2 low（css-select/css-what/cheerio 链与 katex/mermaid
-  链），与上面的有意接受一致。
+- 修复后 `npm audit` 从 high/critical 非零降为 0 critical / 0 high /
+  0 moderate，剩余 2 low（katex/mermaid 链），与上面的有意接受一致。
+- css-what override 验证：lockfile 中 css-what 8.1.0、css-select 4.3.0、
+  cheerio-select 1.6.0、cheerio 1.0.0-rc.10、juice 8.1.0；本地 Node 24
+  下 `require()` 这五层包全部成功。`npm ci` 后 `npm run docs:build` 完成；
+  输出中 `algorithm.html` 有 170 个 `mjx-container`，`architecture.html`
+  有 28 个，`performance/roofline-analysis.html` 有 386 个，说明数学
+  渲染链路没有因 override 变成空输出。
 - `.github/workflows/pages.yml` 与 `.github/workflows/ci.yml` 可被 PyYAML
   解析；PR 路径仍执行 install/build，部署相关步骤均带
   `github.event_name != 'pull_request'` guard。
