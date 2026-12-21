@@ -1,0 +1,53 @@
+============================================================
+cuflash PyTorch Comparison Tests
+============================================================
+Using CUDA device: NVIDIA GeForce RTX 5070 Ti
+
+Testing forward pass equivalence...
+  CuFlash vs PyTorch forward max diff: 1.91e-06
+  Forward pass test PASSED
+
+Testing causal mask...
+  CuFlash vs PyTorch causal max diff: 8.34e-07
+  Causal mask test PASSED
+
+Testing backward pass gradients...
+  dQ max diff: 8.79e-07
+  dK max diff: 8.49e-07
+  dV max diff: 1.67e-06
+  Backward pass test PASSED
+
+Testing FP16 forward equivalence...
+  CuFlash FP16 vs PyTorch max diff: 2.44e-04
+  FP16 forward pass test PASSED
+
+Testing FP16 backward equivalence...
+  dQ max diff: 2.55e-04
+  dK max diff: 4.77e-04
+  dV max diff: 4.86e-04
+  FP16 backward equivalence test PASSED
+
+Testing FP16 causal forward...
+  CuFlash FP16 vs PyTorch causal max diff: 0.00e+00
+  FP16 causal forward test PASSED
+
+Testing BF16 forward equivalence...
+  CuFlash BF16 vs PyTorch max diff: 0.00e+00
+  BF16 forward pass test PASSED
+
+Testing BF16 backward equivalence...
+  dQ max diff: 1.96e-03
+  dK max diff: 3.43e-03
+  dV max diff: 3.25e-03
+  BF16 backward equivalence test PASSED
+
+Testing different shapes...
+  Shape (1, 1, 8, 32) PASSED
+  Shape (2, 4, 64, 64) PASSED
+  Shape (1, 8, 128, 64) PASSED
+  Shape (4, 2, 32, 128) PASSED
+  Different shapes test PASSED
+
+============================================================
+Results: 9 passed, 0 failed
+============================================================

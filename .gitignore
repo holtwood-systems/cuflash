@@ -47,6 +47,8 @@ Thumbs.db
 
 # Logs
 *.log
+# Performance evidence is curated rather than transient output; keep raw logs auditable.
+!docs/performance/results/**/*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
