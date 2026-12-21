@@ -22,7 +22,7 @@
 
 | 依赖 | 最低版本 | 说明 |
 |------|----------|------|
-| **CUDA Toolkit** | 11.8 | 包含 nvcc 编译器和 CUDA 库（推荐 12.x；sm_90 需 11.8+；CUDA 13.x 移除了 sm_70（Volta），如需 V100 支持请用 CUDA 12.x 构建） |
+| **CUDA Toolkit** | 11.8 | 包含 nvcc 编译器和 CUDA 库（推荐 12.x / 13.x；sm_90 需 11.8+；CUDA 13.x 移除了 sm_70（Volta），如需 V100 支持请用 CUDA 12.x 构建） |
 | **CMake** | 3.18（preset 需 3.20） | 构建系统生成器 |
 | **C++ 编译器** | C++17 | GCC 7+、Clang 5+、MSVC 2017+ |
 | **Python**（可选） | 3.8+ | 用于 PyTorch 对比测试 |
@@ -233,7 +233,7 @@ CUFLASH_LIB=/path/to/libcuflash.so python tests/integration/test_pytorch_compari
 
 ## GPU 架构配置
 
-### 默认支持的架构
+### 可配置架构
 
 | 计算能力 | 架构 | 代表 GPU |
 |-------------------|--------------|---------------------|
@@ -243,6 +243,13 @@ CUFLASH_LIB=/path/to/libcuflash.so python tests/integration/test_pytorch_compari
 | sm_86 | Ampere | RTX 3090 |
 | sm_89 | Ada Lovelace | RTX 4090 |
 | sm_90 | Hopper | H100 |
+| sm_120 | Blackwell consumer | RTX 5070 Ti |
+
+默认 CMake fallback 是 `80;86`，不是完整兼容矩阵。`all-architectures` preset
+是 Volta-through-Hopper 的历史矩阵（`70;75;80;86;89;90`）；它包含 CUDA 13
+已移除的 sm_70，因此 CUDA 13 用户应按目标显式指定架构。sm_120 已在 RTX 5070
+Ti / CUDA 13.3 完成一条兼容性 lane，证据见
+[2026-12-22 sm_120 验证](./performance/results/2026-12-22-rtx5070ti-sm120/report.md)。
 
 ### 定位特定架构
 
@@ -264,7 +271,7 @@ cmake --preset release -DCMAKE_CUDA_ARCHITECTURES="80-virtual"  # 虚拟架构
 | 开发 | `-DCMAKE_CUDA_ARCHITECTURES=86` | 编译更快 |
 | A100 集群 | `-DCMAKE_CUDA_ARCHITECTURES=80` | 针对目标优化 |
 | H100 集群 | `-DCMAKE_CUDA_ARCHITECTURES=90` | 针对目标优化 |
-| 公开发布 | 默认（所有架构） | 最大兼容性 |
+| 公开发布 | 按目标显式架构列表 | 默认仅 `80;86`；跨代发布需要明确验证矩阵 |
 
 ### 检查您的 GPU 架构
 

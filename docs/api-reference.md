@@ -461,10 +461,11 @@ cmake --build --preset minimal
 | Ampere | sm_80、sm_86 | A100、RTX 3090 |
 | Ada Lovelace | sm_89 | RTX 4090 |
 | Hopper | sm_90 | H100 |
+| Blackwell consumer | sm_120 | RTX 5070 Ti |
 
 ### 架构特定调优
 
-默认构建支持所有架构。针对特定部署：
+默认构建只编译 `80;86`，并非所有架构。针对特定部署：
 
 ```bash
 # 仅支持 RTX 3090 / A100

@@ -13,7 +13,7 @@ cuflash 是一个从零实现的 CUDA FlashAttention 项目。它覆盖标量 ke
 - C++ API 和 C ABI，可通过 `ctypes` 从 Python 调用
 - 单元测试、集成测试、PyTorch SDPA 对照、Google Benchmark 和 Roofline 分析
 
-支持的架构范围是 sm_70 到 sm_90；BF16 Tensor Core 路径需要 sm_80 及以上。仓库当前的主要实测硬件是 RTX 3060 Laptop（sm_86）和 RTX 4090（sm_89）。
+源码可按 sm_70 到 sm_90 配置构建；BF16 Tensor Core 路径需要 sm_80 及以上。仓库当前的主要性能实测硬件是 RTX 3060 Laptop（sm_86）和 RTX 4090（sm_89）。2026-12-22 又在 RTX 5070 Ti（sm_120）/ CUDA 13.3 上用 native sm_120 Release build 通过 72/72 CTest（含 PyTorch forward/backward 对照，[证据](docs/performance/results/2026-12-22-rtx5070ti-sm120/report.md)）；该 lane 只作为 Blackwell consumer 兼容性证据，不作为性能结论。
 
 ## 快速开始
 
