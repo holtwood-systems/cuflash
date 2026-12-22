@@ -1,0 +1,65 @@
+2026-12-22T16:24:31+08:00
+Running ./build/cuflash_bench
+Run on (12 X 3187.2 MHz CPU s)
+CPU Caches:
+  L1 Data 48 KiB (x6)
+  L1 Instruction 32 KiB (x6)
+  L2 Unified 2048 KiB (x6)
+  L3 Unified 36864 KiB (x1)
+Load Average: 0.21, 0.48, 0.38
+------------------------------------------------------------------------------------------------------
+Benchmark                                            Time             CPU   Iterations UserCounters...
+------------------------------------------------------------------------------------------------------
+BM_NaiveForward_FP32/256/64                      0.227 ms        0.227 ms         3069 GFLOPS/s=590.627/s HBM GB/s=27.6856/s
+BM_NaiveForward_FP32/512/64                      0.829 ms        0.829 ms          845 GFLOPS/s=647.383/s HBM GB/s=25.2884/s
+BM_NaiveForward_FP32/1024/64                      3.28 ms         3.28 ms          220 GFLOPS/s=655.135/s HBM GB/s=23.0321/s
+BM_NaiveForward_FP32/2048/64                      12.5 ms         12.5 ms           57 GFLOPS/s=687.549/s HBM GB/s=22.8288/s
+BM_NaiveForward_FP32/4096/64                      47.0 ms         47.0 ms           15 GFLOPS/s=731.61/s HBM GB/s=23.5773/s
+BM_Forward_FP32/256/64/manual_time               0.181 ms        0.214 ms         3871 GFLOPS/s=741.88/s LogicalHBM GB/s=28.9797/s
+BM_Forward_FP32/512/64/manual_time               0.354 ms        0.391 ms         1979 GFLOPS/s=1.51527k/s LogicalHBM GB/s=53.2711/s
+BM_Forward_FP32/1024/64/manual_time               1.39 ms         1.44 ms          505 GFLOPS/s=1.54872k/s LogicalHBM GB/s=51.4223/s
+BM_Forward_FP32/2048/64/manual_time               5.56 ms         5.68 ms          126 GFLOPS/s=1.54509k/s LogicalHBM GB/s=49.793/s
+BM_Forward_FP32/4096/64/manual_time               22.3 ms         22.5 ms           31 GFLOPS/s=1.53837k/s LogicalHBM GB/s=48.8253/s
+BM_Forward_FP32/4096/128/manual_time               105 ms          105 ms            7 GFLOPS/s=656.142/s LogicalHBM GB/s=41.3293/s
+BM_Backward_FP32/256/64/manual_time               1.10 ms         1.03 ms          640 GFLOPS/s=427.062/s
+BM_Backward_FP32/512/64/manual_time               2.49 ms         2.40 ms          282 GFLOPS/s=754.726/s
+BM_Backward_FP32/1024/64/manual_time              8.35 ms         8.26 ms           84 GFLOPS/s=900.28/s
+BM_Backward_FP32/2048/64/manual_time              31.5 ms         31.3 ms           22 GFLOPS/s=954.125/s
+BM_Backward_FP32/4096/64/manual_time               115 ms          115 ms            6 GFLOPS/s=1.04474k/s
+BM_Backward_FP32/4096/128/manual_time              277 ms          277 ms            3 GFLOPS/s=867.162/s
+BM_Forward_FP16/256/64/manual_time               0.062 ms        0.078 ms        11383 GFLOPS/s=2.16801k/s LogicalHBM GB/s=42.344/s
+BM_Forward_FP16/512/64/manual_time               0.116 ms        0.133 ms         6079 GFLOPS/s=4.64503k/s LogicalHBM GB/s=81.651/s
+BM_Forward_FP16/1024/64/manual_time              0.317 ms        0.337 ms         2208 GFLOPS/s=6.78344k/s LogicalHBM GB/s=112.616/s
+BM_Forward_FP16/2048/64/manual_time               1.23 ms         1.28 ms          568 GFLOPS/s=6.96649k/s LogicalHBM GB/s=112.253/s
+BM_Forward_FP16/4096/64/manual_time               4.89 ms         5.00 ms          143 GFLOPS/s=7.03169k/s LogicalHBM GB/s=111.587/s
+BM_Forward_FP16/4096/128/manual_time              11.2 ms         11.3 ms           63 GFLOPS/s=6.12997k/s LogicalHBM GB/s=193.058/s
+BM_Forward_BF16/256/64/manual_time               0.063 ms        0.078 ms        11073 GFLOPS/s=2.12361k/s LogicalHBM GB/s=41.4768/s
+BM_Forward_BF16/512/64/manual_time               0.118 ms        0.135 ms         5908 GFLOPS/s=4.54372k/s LogicalHBM GB/s=79.8701/s
+BM_Forward_BF16/1024/64/manual_time              0.324 ms        0.345 ms         2161 GFLOPS/s=6.62467k/s LogicalHBM GB/s=109.98/s
+BM_Forward_BF16/2048/64/manual_time               1.26 ms         1.31 ms          556 GFLOPS/s=6.81673k/s LogicalHBM GB/s=109.84/s
+BM_Forward_BF16/4096/64/manual_time               5.05 ms         5.17 ms          139 GFLOPS/s=6.81k/s LogicalHBM GB/s=108.069/s
+BM_Forward_BF16/4096/128/manual_time              11.5 ms         11.7 ms           61 GFLOPS/s=5.96413k/s LogicalHBM GB/s=187.835/s
+BM_Backward_FP16/256/64/manual_time               1.10 ms         1.02 ms          636 GFLOPS/s=428.189/s
+BM_Backward_FP16/512/64/manual_time               2.49 ms         2.41 ms          281 GFLOPS/s=756.122/s
+BM_Backward_FP16/1024/64/manual_time              8.34 ms         8.24 ms           83 GFLOPS/s=901.166/s
+BM_Backward_FP16/2048/64/manual_time              31.6 ms         31.5 ms           22 GFLOPS/s=950.576/s
+BM_Backward_FP16/4096/64/manual_time               117 ms          117 ms            6 GFLOPS/s=1.02696k/s
+BM_Backward_FP16/4096/128/manual_time              280 ms          280 ms            2 GFLOPS/s=858.18/s
+BM_Backward_BF16/256/64/manual_time               1.12 ms         1.06 ms          630 GFLOPS/s=419.452/s
+BM_Backward_BF16/512/64/manual_time               2.51 ms         2.44 ms          280 GFLOPS/s=747.967/s
+BM_Backward_BF16/1024/64/manual_time              8.37 ms         8.28 ms           85 GFLOPS/s=897.824/s
+BM_Backward_BF16/2048/64/manual_time              31.2 ms         31.0 ms           22 GFLOPS/s=963.418/s
+BM_Backward_BF16/4096/64/manual_time               116 ms          116 ms            6 GFLOPS/s=1.03877k/s
+BM_Backward_BF16/4096/128/manual_time              280 ms          280 ms            3 GFLOPS/s=858.931/s
+BM_Forward_Causal/256/64/manual_time             0.182 ms        0.209 ms         3846 GFLOPS/s=368.126/s LogicalHBM GB/s=20.1319/s
+BM_Forward_Causal/512/64/manual_time             0.356 ms        0.391 ms         1968 GFLOPS/s=754.023/s LogicalHBM GB/s=32.3994/s
+BM_Forward_Causal/1024/64/manual_time             1.14 ms         1.23 ms          616 GFLOPS/s=943.198/s LogicalHBM GB/s=35.0015/s
+BM_Forward_Causal/2048/64/manual_time             3.49 ms         3.61 ms          201 GFLOPS/s=1.23241k/s LogicalHBM GB/s=42.1232/s
+BM_Forward_Causal/4096/64/manual_time             12.0 ms         12.1 ms           58 GFLOPS/s=1.43241k/s LogicalHBM GB/s=46.8612/s
+BM_Forward_Causal/4096/128/manual_time            54.8 ms         54.9 ms           13 GFLOPS/s=626.926/s LogicalHBM GB/s=40.1012/s
+BM_Decode_FP16/1024/64/manual_time               0.584 ms        0.493 ms         1218 decode: bh=8 chunks=8
+BM_Decode_FP16/4096/64/manual_time               0.587 ms        0.510 ms         1204 decode: bh=8 chunks=32
+BM_Decode_FP16/16384/64/manual_time              0.645 ms        0.582 ms         1071 decode: bh=8 chunks=128
+BM_Decode_FP16/65536/64/manual_time              0.962 ms        0.878 ms          651 decode: bh=8 chunks=512
+BM_Forward_GridYOverflowSmoke/iterations:10      0.007 ms        0.007 ms           10 grid.y overflow smoke: bh=65536
+CUFLASH_DONE
