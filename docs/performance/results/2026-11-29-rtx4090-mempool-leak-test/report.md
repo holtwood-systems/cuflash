@@ -25,5 +25,6 @@
 
 ## 原始文件
 
-- `ctest-serial.log`
-- `ctest-parallel.log`
+- `ctest-serial.log`（**未归档**：归档时被根 `.gitignore` 的 `*.log` 规则吞掉，
+  2026-12-22 审计发现时已不可恢复；上文测试汇总是唯一记录）
+- `ctest-parallel.log`（同上，未归档）

@@ -12,7 +12,7 @@ Google Benchmark JSON** 的 sm_89 快照。
 | 构建 | CMake Release，`-DCMAKE_CUDA_ARCHITECTURES=89`；`cuobjdump --list-elf` 确认仅 sm_89 cubin |
 | commit | `6c4f310`（构建时 clean） |
 | 命令 | `cmake -S . -B build-sm89 -DCMAKE_BUILD_TYPE=Release -DCMAKE_CUDA_ARCHITECTURES=89 -DBUILD_TESTS=ON -DBUILD_BENCHMARKS=ON && cmake --build build-sm89 -j16 && ./cuflash_bench --benchmark_format=json --benchmark_min_time=0.5s` |
-| 原始数据 | `gbench-forward.json`（52 项）、`ctest-serial.log`、`ctest-parallel-j8.log` |
+| 原始数据 | `gbench-forward.json`（52 项）在库；`ctest-serial.log`、`ctest-parallel-j8.log` **未归档**（归档时被根 `.gitignore` 的 `*.log` 规则吞掉，2026-12-22 审计发现时已不可恢复） |
 
 ## 测试
 
@@ -20,8 +20,9 @@ Google Benchmark JSON** 的 sm_89 快照。
   需可选 PyTorch 集成）；
 - 并行 `ctest -j8` 首跑有 1 项失败：`StressTest.RepeatedExecutionNoLeak`
   报 399,704,064 B 增长。**隔离复跑通过（115 ms）**，根因是并发测试
-  污染 `cudaMemGetInfo` 差值测量——该用例只适合串行执行，两份日志
-  均保留。
+  污染 `cudaMemGetInfo` 差值测量——该用例只适合串行执行。
+  （原记载"两份日志均保留"；实际两份日志均未入库，上文 ctest 汇总是唯一记录，
+  证据强度低于可复核原始日志。）
 
 ## Benchmark 摘要（`--benchmark_min_time=0.5s`，单位 ms）
 

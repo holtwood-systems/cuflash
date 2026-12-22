@@ -26,4 +26,4 @@
 - clean sm_89 重建后 `ctest`：71/71 passed（`cuflash_pytorch_comparison` 按 skip 语义跳过）
 - `npm run verify-notes`：40/40 passed
 
-原始文件：`computed-micro.txt`、`backward-before.txt`、`backward-after.txt`、`ctest.log`。
+原始文件：`computed-micro.txt`、`backward-before.txt`、`backward-after.txt` 在库；`ctest.log` **未归档**（归档时被根 `.gitignore` 的 `*.log` 规则吞掉，2026-12-22 审计发现时已不可恢复；上文 ctest 汇总是唯一记录）。
