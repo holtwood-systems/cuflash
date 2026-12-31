@@ -1,0 +1,156 @@
+Test project /root/cuflash-mempool-test/build-sm89
+      Start  1: OnlineSoftmaxTest.Forward_Basic
+ 1/71 Test  #1: OnlineSoftmaxTest.Forward_Basic .................................   Passed    0.36 sec
+      Start  2: OnlineSoftmaxTest.Forward_LargeInput
+ 2/71 Test  #2: OnlineSoftmaxTest.Forward_LargeInput ............................   Passed    0.33 sec
+      Start  3: OnlineSoftmaxTest.Forward_MultiBlockCrossWarpMatchesReference
+ 3/71 Test  #3: OnlineSoftmaxTest.Forward_MultiBlockCrossWarpMatchesReference ...   Passed    0.33 sec
+      Start  4: OnlineSoftmaxTest.Forward_NumericalStability
+ 4/71 Test  #4: OnlineSoftmaxTest.Forward_NumericalStability ....................   Passed    0.33 sec
+      Start  5: OnlineSoftmaxTest.Primitives_InitUpdateFinalize
+ 5/71 Test  #5: OnlineSoftmaxTest.Primitives_InitUpdateFinalize .................   Passed    0.33 sec
+      Start  6: OnlineSoftmaxTest.NullPointerReturnsError
+ 6/71 Test  #6: OnlineSoftmaxTest.NullPointerReturnsError .......................   Passed    0.33 sec
+      Start  7: OnlineSoftmaxTest.InvalidDimensionReturnsError
+ 7/71 Test  #7: OnlineSoftmaxTest.InvalidDimensionReturnsError ..................   Passed    0.33 sec
+      Start  8: OnlineSoftmaxTest.FinalizeNullNormalizerReturnsError
+ 8/71 Test  #8: OnlineSoftmaxTest.FinalizeNullNormalizerReturnsError ............   Passed    0.33 sec
+      Start  9: OnlineSoftmaxTest.OutputSumsToOne
+ 9/71 Test  #9: OnlineSoftmaxTest.OutputSumsToOne ...............................   Passed    0.34 sec
+      Start 10: ForwardTest.BasicSmall
+10/71 Test #10: ForwardTest.BasicSmall ..........................................   Passed    0.33 sec
+      Start 11: ForwardTest.CausalMultiHeadHeadDim128
+11/71 Test #11: ForwardTest.CausalMultiHeadHeadDim128 ...........................   Passed    0.34 sec
+      Start 12: ForwardTest.CausalNonTileAlignedSeqLen
+12/71 Test #12: ForwardTest.CausalNonTileAlignedSeqLen ..........................   Passed    0.34 sec
+      Start 13: ForwardTest.LogSumExpMatchesReference
+13/71 Test #13: ForwardTest.LogSumExpMatchesReference ...........................   Passed    0.36 sec
+      Start 14: ForwardTest.LogSumExpCausalMatchesReference
+14/71 Test #14: ForwardTest.LogSumExpCausalMatchesReference .....................   Passed    0.35 sec
+      Start 15: ForwardTest.GridYOverflowSmoke
+15/71 Test #15: ForwardTest.GridYOverflowSmoke ..................................   Passed    0.58 sec
+      Start 16: FlashDecodingTest.MatchesCpuReferenceF32
+16/71 Test #16: FlashDecodingTest.MatchesCpuReferenceF32 ........................   Passed    0.36 sec
+      Start 17: FlashDecodingTest.ChunkCountInvariant
+17/71 Test #17: FlashDecodingTest.ChunkCountInvariant ...........................   Passed    0.36 sec
+      Start 18: FlashDecodingTest.MatchesCpuReferenceHalf
+18/71 Test #18: FlashDecodingTest.MatchesCpuReferenceHalf .......................   Passed    0.35 sec
+      Start 19: FlashDecodingTest.ConcurrentStreamsKeepIndependentScratch
+19/71 Test #19: FlashDecodingTest.ConcurrentStreamsKeepIndependentScratch .......   Passed    0.35 sec
+      Start 20: FlashDecodingTest.InvalidArgumentsReturnError
+20/71 Test #20: FlashDecodingTest.InvalidArgumentsReturnError ...................   Passed    0.33 sec
+      Start 21: BackwardTest.BasicSmall
+21/71 Test #21: BackwardTest.BasicSmall .........................................   Passed    0.35 sec
+      Start 22: BackwardTest.CausalMultiHeadHeadDim128
+22/71 Test #22: BackwardTest.CausalMultiHeadHeadDim128 ..........................   Passed    0.35 sec
+      Start 23: CausalMaskTest.FutureIndependence
+23/71 Test #23: CausalMaskTest.FutureIndependence ...............................   Passed    0.33 sec
+      Start 24: ErrorHandlingTest.NullPointers
+24/71 Test #24: ErrorHandlingTest.NullPointers ..................................   Passed    0.33 sec
+      Start 25: ErrorHandlingTest.InvalidDimensions
+25/71 Test #25: ErrorHandlingTest.InvalidDimensions .............................   Passed    0.32 sec
+      Start 26: ErrorHandlingTest.UnsupportedHeadDim
+26/71 Test #26: ErrorHandlingTest.UnsupportedHeadDim ............................   Passed    0.33 sec
+      Start 27: ErrorHandlingTest.BackwardNullPointers
+27/71 Test #27: ErrorHandlingTest.BackwardNullPointers ..........................   Passed    0.33 sec
+      Start 28: ErrorHandlingTest.InvalidScale
+28/71 Test #28: ErrorHandlingTest.InvalidScale ..................................   Passed    0.33 sec
+      Start 29: ErrorHandlingTest.ErrorStrings
+29/71 Test #29: ErrorHandlingTest.ErrorStrings ..................................   Passed    0.12 sec
+      Start 30: DTypeTest.FP16ForwardMatchesFP32
+30/71 Test #30: DTypeTest.FP16ForwardMatchesFP32 ................................   Passed    0.33 sec
+      Start 31: DTypeTest.FP16BackwardBasic
+31/71 Test #31: DTypeTest.FP16BackwardBasic .....................................   Passed    0.35 sec
+      Start 32: DTypeTest.HeadDim128
+32/71 Test #32: DTypeTest.HeadDim128 ............................................   Passed    0.34 sec
+      Start 33: DTypeTest.FP16BackwardSuccess
+33/71 Test #33: DTypeTest.FP16BackwardSuccess ...................................   Passed    0.35 sec
+      Start 34: DTypeTest.FP16BackwardMatchesFP32
+34/71 Test #34: DTypeTest.FP16BackwardMatchesFP32 ...............................   Passed    0.34 sec
+      Start 35: DTypeTest.BF16ForwardMatchesFP32
+35/71 Test #35: DTypeTest.BF16ForwardMatchesFP32 ................................   Passed    0.34 sec
+      Start 36: DTypeTest.BF16BackwardFinite
+36/71 Test #36: DTypeTest.BF16BackwardFinite ....................................   Passed    0.35 sec
+      Start 37: DTypeTest.BF16BackwardMatchesFP32
+37/71 Test #37: DTypeTest.BF16BackwardMatchesFP32 ...............................   Passed    0.35 sec
+      Start 38: NumericalStabilityTest.LargeValues
+38/71 Test #38: NumericalStabilityTest.LargeValues ..............................   Passed    0.33 sec
+      Start 39: NumericalStabilityTest.SmallValues
+39/71 Test #39: NumericalStabilityTest.SmallValues ..............................   Passed    0.33 sec
+      Start 40: NumericalStabilityTest.MixedExtremeValues
+40/71 Test #40: NumericalStabilityTest.MixedExtremeValues .......................   Passed    0.33 sec
+      Start 41: EdgeCaseTest.MinimumValidDimensions
+41/71 Test #41: EdgeCaseTest.MinimumValidDimensions .............................   Passed    0.33 sec
+      Start 42: EdgeCaseTest.MinimumHeadDim
+42/71 Test #42: EdgeCaseTest.MinimumHeadDim .....................................   Passed    0.33 sec
+      Start 43: EdgeCaseTest.NullPointerInput
+43/71 Test #43: EdgeCaseTest.NullPointerInput ...................................   Passed    0.13 sec
+      Start 44: EdgeCaseTest.UnsupportedHeadDim
+44/71 Test #44: EdgeCaseTest.UnsupportedHeadDim .................................   Passed    0.42 sec
+      Start 45: EdgeCaseTest.ZeroSequenceLength
+45/71 Test #45: EdgeCaseTest.ZeroSequenceLength .................................   Passed    0.37 sec
+      Start 46: EdgeCaseTest.ZeroBatchSize
+46/71 Test #46: EdgeCaseTest.ZeroBatchSize ......................................   Passed    0.30 sec
+      Start 47: EdgeCaseTest.CausalMaskSeqLenOne
+47/71 Test #47: EdgeCaseTest.CausalMaskSeqLenOne ................................   Passed    0.34 sec
+      Start 48: StressTest.LargeSequenceForward
+48/71 Test #48: StressTest.LargeSequenceForward .................................   Passed    0.56 sec
+      Start 49: StressTest.LargeSequenceBackward
+49/71 Test #49: StressTest.LargeSequenceBackward ................................   Passed    0.40 sec
+      Start 50: StressTest.RepeatedExecutionNoLeak
+50/71 Test #50: StressTest.RepeatedExecutionNoLeak ..............................   Passed    0.38 sec
+      Start 51: StressTest.MultiHeadLarge
+51/71 Test #51: StressTest.MultiHeadLarge .......................................   Passed    0.34 sec
+      Start 52: TileIOTest.LoadTileFP32_64x64
+52/71 Test #52: TileIOTest.LoadTileFP32_64x64 ...................................   Passed    0.32 sec
+      Start 53: TileIOTest.LoadTileFP16_64x64
+53/71 Test #53: TileIOTest.LoadTileFP16_64x64 ...................................   Passed    0.33 sec
+      Start 54: TileIOTest.LoadTileBoundaryHandling
+54/71 Test #54: TileIOTest.LoadTileBoundaryHandling .............................   Passed    0.33 sec
+      Start 55: TileIOTest.StoreTileFP32_64x64
+55/71 Test #55: TileIOTest.StoreTileFP32_64x64 ..................................   Passed    0.33 sec
+      Start 56: TileIOTest.StoreTileFP16_32x128
+56/71 Test #56: TileIOTest.StoreTileFP16_32x128 .................................   Passed    0.31 sec
+      Start 57: TileIOTest.RoundTripLoadStore
+57/71 Test #57: TileIOTest.RoundTripLoadStore ...................................   Passed    0.31 sec
+      Start 58: TileIOTest.NullPointerReturnsError
+58/71 Test #58: TileIOTest.NullPointerReturnsError ..............................   Passed    0.31 sec
+      Start 59: TileIOTest.InvalidDimensionReturnsError
+59/71 Test #59: TileIOTest.InvalidDimensionReturnsError .........................   Passed    0.33 sec
+      Start 60: MatmulTest.ABt_Basic_64x64x32
+60/71 Test #60: MatmulTest.ABt_Basic_64x64x32 ...................................   Passed    0.33 sec
+      Start 61: MatmulTest.ABt_HeadDim64
+61/71 Test #61: MatmulTest.ABt_HeadDim64 ........................................   Passed    0.34 sec
+      Start 62: MatmulTest.ABt_HeadDim128_SmallTile
+62/71 Test #62: MatmulTest.ABt_HeadDim128_SmallTile .............................   Passed    0.34 sec
+      Start 63: MatmulTest.ABt_HeadDim128_LargeTile
+63/71 Test #63: MatmulTest.ABt_HeadDim128_LargeTile .............................   Passed    0.33 sec
+      Start 64: MatmulTest.AB_Basic_64x64x32
+64/71 Test #64: MatmulTest.AB_Basic_64x64x32 ....................................   Passed    0.34 sec
+      Start 65: MatmulTest.AB_acc_Accumulates
+65/71 Test #65: MatmulTest.AB_acc_Accumulates ...................................   Passed    0.33 sec
+      Start 66: MatmulTest.AtB_Basic
+66/71 Test #66: MatmulTest.AtB_Basic ............................................   Passed    0.34 sec
+      Start 67: MatmulTest.NullPointerReturnsError
+67/71 Test #67: MatmulTest.NullPointerReturnsError ..............................   Passed    0.33 sec
+      Start 68: MatmulTest.ScaleFactorApplied
+68/71 Test #68: MatmulTest.ScaleFactorApplied ...................................   Passed    0.34 sec
+      Start 69: cuflash_api_smoke
+69/71 Test #69: cuflash_api_smoke ...............................................   Passed    0.01 sec
+      Start 70: cuflash_package_smoke
+70/71 Test #70: cuflash_package_smoke ...........................................   Passed    1.87 sec
+      Start 71: cuflash_pytorch_comparison
+71/71 Test #71: cuflash_pytorch_comparison ......................................***Skipped   2.08 sec
+
+100% tests passed, 0 tests failed out of 71
+
+Label Time Summary:
+integration    =   2.08 sec*proc (1 test)
+package        =   1.87 sec*proc (1 test)
+pytorch        =   2.08 sec*proc (1 test)
+smoke          =   1.87 sec*proc (1 test)
+
+Total Test time (real) =  27.06 sec
+
+The following tests did not run:
+	 71 - cuflash_pytorch_comparison (Skipped)
